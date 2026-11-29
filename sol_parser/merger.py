@@ -182,6 +182,7 @@ def merge_pumpfun_trade(base: PumpFunTradeEvent, inner: PumpFunTradeEvent) -> No
         "quote_amount",
         "virtual_quote_reserves",
         "real_quote_reserves",
+        "creator_fee_unclaimed", "quote_transfer_fee", "block0_fee",
         "holder_rewards_bps",
         "holder_rewards",
         "amount",

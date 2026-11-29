@@ -28,7 +28,7 @@ if len(sys.argv) > 1:
     cases = [{'raw': raw, 'wire_rpc': wire_rpc}]
 else:
     cases = sum((json.loads((Path(__file__).resolve().parents[1] / 'tests/fixtures' / name).read_text())['cases']
-                 for name in ['pump_create_alt_20261026.json', 'pump_multi_hop_20261025.json', 'wrapped_pumpfun_reported.json']), [])
+                 for name in ['pump_create_alt_20261026.json', 'pump_multi_hop_20261025.json', 'wrapped_pumpfun_reported.json', 'pump_block0_replay.json']), [])
 for case in cases:
     raw = case['raw']
     if 'wire_rpc' in case:

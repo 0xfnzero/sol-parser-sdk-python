@@ -159,6 +159,8 @@ class PumpFunTradeEvent(DexEventBase):
     holder_rewards_bps: int = 0
     holder_rewards: int = 0
     creator_fee_unclaimed: int = 0
+    quote_transfer_fee: int = 0
+    block0_fee: int = 0  # Already included in fee; unknown on Shred-only paths.
     is_cashback_coin: bool = False
     amount: int = 0
     max_sol_cost: int = 0
@@ -1882,6 +1884,8 @@ def _to_typed_event(event: dict) -> Optional[TypedDexEvent]:
             holder_rewards_bps=_get_int(data, "holder_rewards_bps"),
             holder_rewards=_get_int(data, "holder_rewards"),
             creator_fee_unclaimed=_get_int(data,"creator_fee_unclaimed"),
+            quote_transfer_fee=_get_int(data,"quote_transfer_fee"),
+            block0_fee=_get_int(data,"block0_fee"),
             is_cashback_coin=_get_bool(data, "is_cashback_coin"),
             amount=_get_int(data, "amount"),
             max_sol_cost=_get_int(data, "max_sol_cost"),

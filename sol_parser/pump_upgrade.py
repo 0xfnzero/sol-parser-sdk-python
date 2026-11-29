@@ -25,6 +25,7 @@ class PumpFunPostCompleteBuyEvent:
     pool_quote_reserves_before: int
     pool_base_reserves_after: int
     pool_quote_reserves_after: int
+    block0_fee: int = 0
 
 
 @dataclass
@@ -156,6 +157,9 @@ def parse_pump_upgrade_event(disc, data, metadata, program_id=None):
             else int.from_bytes(raw, "little", signed=t == "i64")
         )
         offset += size
+    if cls is PumpFunPostCompleteBuyEvent and len(data) == offset + 8:
+        values["block0_fee"] = int.from_bytes(data[offset:offset + 8], "little")
+        offset += 8
     if offset != len(data):
         return None
     return DexEvent(kind, cls(metadata=metadata, **values))

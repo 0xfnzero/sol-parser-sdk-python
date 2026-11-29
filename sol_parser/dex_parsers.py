@@ -268,10 +268,17 @@ def parse_trade_from_data(data: bytes, meta: dict, is_created_buy: bool) -> DexE
     real_quote_reserves = _optional_u64(data, tail)
     holder_rewards_bps = _optional_u64(data, tail)
     holder_rewards = _optional_u64(data, tail)
+    remaining = max(0, len(data) - tail[0])
+    if remaining < 24 and remaining % 8:
+        return DexEvent()
     creator_fee_unclaimed=_optional_u64(data,tail)
+    quote_transfer_fee=_optional_u64(data,tail)
+    block0_fee=_optional_u64(data,tail)
     
     event_data = PumpFunTradeEvent(
         creator_fee_unclaimed=creator_fee_unclaimed,
+        quote_transfer_fee=quote_transfer_fee,
+        block0_fee=block0_fee,
         metadata=_make_meta(meta),
         mint=mint,
         sol_amount=sol_amount,
